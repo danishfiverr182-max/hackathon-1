@@ -13,7 +13,11 @@ connectDB();
 
 app.use(
   cors({
-    origin: ["http://localhost:5173"],
+    origin: [
+      "http://localhost:5173",
+      "https://stalwart-manatee-15deef.netlify.app",
+    ],
+    credentials: true,
   })
 );
 app.use(express.json());
@@ -22,4 +26,4 @@ app.use("/api/patients", PateintRouter);
 
 app.use("/api/auth", AuthRouter);
 
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+module.exports = app;
