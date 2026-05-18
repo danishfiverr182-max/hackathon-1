@@ -33,8 +33,9 @@ function Login() {
         navigate("/");
       })
       .catch((err) => {
-        console.log(err.response.data);
-        toast.error(err.response.data.err);
+        const error = err.response?.data || { err: "Login failed" };
+        console.log(error);
+        toast.error(error.err);
       })
       .finally(() => {
         setIsLoading(false);

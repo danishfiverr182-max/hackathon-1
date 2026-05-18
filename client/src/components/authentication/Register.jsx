@@ -8,7 +8,7 @@ import { useNavigate } from "react-router-dom";
 function Register() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    username: "",
+    name: "",
     email: "",
     password: "",
   });
@@ -25,7 +25,7 @@ function Register() {
     setIsLoading(true);
     axios
       .post("http://localhost:5000/api/auth/register", {
-        name: formData.username,
+        name: formData.name,
         email: formData.email,
         password: formData.password,
       })
@@ -35,8 +35,9 @@ function Register() {
         navigate("/login");
       })
       .catch((err) => {
-        console.log(err.res.data);
-        toast.error(err.res.data.err);
+        const error = err.response?.data || { err: "Registration failed" };
+        console.log(error);
+        toast.error(error.err);
       })
       .finally(() => {
         setIsLoading(false);
@@ -59,9 +60,9 @@ function Register() {
             <input
               type="text"
               placeholder="Username"
-              id="username"
+              id="name"
               className="inputbox"
-              value={formData.username}
+              value={formData.name}
               onChange={handleInputChange}
             />
             <br />
