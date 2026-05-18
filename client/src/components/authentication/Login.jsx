@@ -23,7 +23,7 @@ function Login() {
     e.preventDefault();
     setIsLoading(true);
     axios
-      .post("http://localhost:5000/api/auth/login", {
+      .post("hackathon-1-gray-rho.vercel.app", {
         email: formData.email,
         password: formData.password,
       })
